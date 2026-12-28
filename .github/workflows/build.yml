@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o blass-client-1.16.5-source.zip
+      - run: sed -i 's/client\.options\.KeyBinding/client.option.KeyBinding/' blass/src/main/java/com/blass/BlassClient.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
